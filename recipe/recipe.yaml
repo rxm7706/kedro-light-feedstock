@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kedro-light
+  version: "2026.6.22"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/k/kedro-light/kedro_light-${{ version }}.tar.gz
+  sha256: 325abbe1928c2b40980646fefcb6b3f260f5f7633466a7b5127c80f5cbeb762a
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python 3.11.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - kedro
+    - kedro-viz
+
+tests:
+  - python:
+      imports:
+        - kedro_light
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: A lightweight interface to Kedro and Kedro-Viz
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/ellwise/kedro-light
+
+extra:
+  recipe-maintainers:
+    - rxm7706
